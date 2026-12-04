@@ -2,7 +2,7 @@ Zdroje – Zmeny vo využívaní poľnohospodárskej krajiny v krajinách Európ
 
 1. Mapové podklady
 -------------------
-- 4 Google Colab / Google Earth Engine CORINE mapy: CORINE_Europa_2000.png, CORINE_Europa_2006.png, CORINE_Europa_2012.png, CORINE_Europa_2018.png; pôvodný kód geemap.cartoee; CLC 44→5 remap; upravené/reštýlované mapy.
+- 4 Google Colab / Google Earth Engine CORINE mapy: CORINE_Europa_2000.png, CORINE_Europa_2006.png, CORINE_Europa_2012.png, CORINE_Europa_2018.png
 - QGIS mapa/PDF: Poľnohospodárska využiteľnosť územia a prevládajúce typy poľnohospodárskych plôch.pdf; QGIS 3.40.13-Bratislava; Andrej Bartoš;
 
 2. CORINE Land Cover / Copernicus Land Monitoring Service
