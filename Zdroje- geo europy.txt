@@ -1,0 +1,67 @@
+Zdroje – Zmeny vo využívaní poľnohospodárskej krajiny v krajinách Európy
+
+1. Mapové podklady
+-------------------
+- 4 Google Colab / Google Earth Engine CORINE mapy: CORINE_Europa_2000.png, CORINE_Europa_2006.png, CORINE_Europa_2012.png, CORINE_Europa_2018.png; pôvodný kód geemap.cartoee; CLC 44→5 remap; upravené/reštýlované mapy.
+- QGIS mapa/PDF: Poľnohospodárska využiteľnosť územia a prevládajúce typy poľnohospodárskych plôch.pdf; QGIS 3.40.13-Bratislava; Andrej Bartoš;
+
+2. CORINE Land Cover / Copernicus Land Monitoring Service
+---------------------------------------------------------
+- CORINE Land Cover (CLC), Copernicus Land Monitoring Service; 44 tematických tried; pan-európsky krajinný inventár; epochy CLC1990/2000/2006/2012/2018 + novšie overiť; CLC Level 1 kategórie; reštýl/reklasifikácia nie je zmena krajiny.
+  https://land.copernicus.eu/en/products/corine-land-cover
+- CLC-Changes (CHA): zmenové vrstvy medzi epochami; MMU 5 ha; používať pre zmeny medzi kategóriami; rozdiel dvoch status máp nie je vždy rovnaký ako CHA.
+- CLC status layers: MMU 25 ha; minimálna šírka lineárnych prvkov 100 m; CRS ETRS89-LAEA EPSG:3035; raster verzia 100 m; harmonizácia; technické zmeny medzi epochami.
+- Krajinná pokrývka nie je automaticky intenzita hospodárenia; CLC neukazuje organické/ekologické hospodárenie, irigáciu, druhy plodín, dávkovanie hnojív, nepastvu, kvalitu pôdy; využitie pôdy treba rozlišovať od pokrytia.
+- Atribúcia / licencia: © European Union, Copernicus Land Monitoring Service; presné licenčné podmienky a atribúcia podľa Copernicus; upravené/reštýlované mapy označiť ako „restyled“; nie vydávať upravené mapy ako pôvodný produkt.
+- Google Earth Engine dataset COPERNICUS/CORINE/V20/100m; landcover;
+  https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_CORINE_V20_100m
+
+3. Eurostat – land use + land cover
+-----------------------------------
+- Eurostat lan_use_ovw – Land use overview by NUTS 2 region; primárne/hlavné využitie pôdy; km² + %; U-kódy; LUCAS; NUTS2 v zdroji, projekt zúžený na NUTS0 EU27; 2009/2012/2015/2018/2022; nie presné CLC obdobia 2000→2006→2012→2018; „visible use“; nie iba poľnohospodársky; land use ≠ land cover.
+  https://doi.org/10.2908/LAN_USE_OVW
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_use_ovw
+- Eurostat lan_lcv_ovw – Land cover overview by NUTS 2 region; krajinná pokrývka; km² + %; 8 hlavných tried + podtriedy; coefficient of variation sampling uncertainty; LUCAS; NUTS2 v zdroji, projekt NUTS0 EU27; 2009–2022.
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_lcv_ovw
+- Eurostat LUCAS; Land Use and Cover Area frame Survey; microdata; harmonizovaný časový rad; in-situ; weighted estimates; NUTS verzie; sampling uncertainty; visible use; nie kataster.
+  https://ec.europa.eu/eurostat/web/lucas
+  https://ec.europa.eu/eurostat/web/lucas/database
+  https://ec.europa.eu/eurostat/web/lucas/database/time-series
+  https://ec.europa.eu/eurostat/web/lucas/information-data
+- Eurostat LUCAS metadata lan_esms; klasifikácia; NUTS 2013/2016 + aktuálne verzie; frequency; quality; weighting.
+  https://ec.europa.eu/eurostat/cache/metadata/en/lan_esms.htm
+- Eurostat Land use statistics; land use vs. land cover; lan_use_ovw.
+  https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Land_use_statistics
+- Eurostat Land cover statistics; lan_lcv_ovw; LUCAS; lan_lcv_art; lan_lcv_fao; lan_settl.
+  https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Land_cover_statistics
+- Eurostat lan_lcv_art / lan_lcv_arti / lan_lcv_fao / lan_settl; umelé povrchy + index; FAO forest; settlement area.
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_lcv_art
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_lcv_arti
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_lcv_fao
+  https://ec.europa.eu/eurostat/databrowser/product/page/lan_settl
+- Eurostat bulk download / API; lan_use_ovw, lan_lcv_ovw; použiť aktuálny formát a NUTS verziu.
+  https://ec.europa.eu/eurostat/estat-navtree-portlet-prod/BulkDownloadListing?file=data/lan_use_ovw.tsv.gz
+  https://ec.europa.eu/eurostat/estat-navtree-portlet-prod/BulkDownloadListing?file=data/lan_lcv_ovw.tsv.gz
+  https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lan_use_ovw
+- Používateľov export lan_use_ovw.xlsx z Eurostatu; lan_use_ovw$defaultview; extrahované 04/12/2026 12:45:55 [ESTAT]; last update 25/07/2025 23:00; last structure change 23/07/2025 23:00; km² + percentage + CV sheets; LUCAS 2009/2012/2015/2018/2022; top-level + subkategórie; ':' not available; 'u' unreliable; v tomto exporte krajinový default, zdrojový dataset je NUTS2; nie from→to.
+
+4. NUTS / hranice
+-----------------
+- Eurostat NUTS; NUTS0/NUTS1/NUTS2/NUTS3; verzie; corresp. tables; NUTS 2024; EU27.
+  https://ec.europa.eu/eurostat/web/nuts
+  https://ec.europa.eu/eurostat/web/nuts/history
+- GISCO NUTS; boundaries; NUTS 2024; EPSG:3035/4326; EU27.
+  https://gisco-services.ec.europa.eu/distribution/v2/nuts/
+
+5. Zmeny + príčiny + syntézy
+-----------------------------
+- EEA Land take / net land take; urban + infrastructure; irreversible land take; soil sealing; land cover flows; NUTS/LAU/biogeografické analýzy; EEA39/EU28 v pôvodných dátach; scope projektu EU27.
+  https://www.eea.europa.eu/en/analysis/maps-and-charts/land-take-statistics-dashboards
+- EEA Recent land cover trends – An account of 25 years of land cover change in Europe; umelé povrchy rastú; poľnohospodársky kraj klesá; land take; afforestation; opustenie poľnohospodárstva; driving forces; policy; konkrétne čísla overiť v dokumente.
+  https://www.vliz.be/imisdocs/publications/ocrd/308894.pdf
+- Plieninger et al. 2016, The driving forces of landscape change in Europe: A systematic review of the evidence, Land Use Policy; proximate drivers + underlying drivers; land abandonment/extensification; agricultural expansion/intensification; forestry expansion/intensification; urban/infrastructure development; political/institutional + natural/spatial + cultural; kauzalita; gaps.
+- Climatic and socioeconomic effects on land cover changes across Europe..., PLOS ONE 2019; klíma + socioekonomika; boosted regression trees; NUTS3 + LAU; CORINE CHA; land cover flows; protected areas; demografia + prístupnosť; longitude/latitude; nie moja analýza.
+  DOI: 10.1371/journal.pone.0219374
+- Hotspots of land use change in Europe 2016; NUTS2; CORINE + CAPRI + forest + urban; abandonment/recultivation; land cover flows; netto≠brutto; land use≠land cover.
+  DOI: 10.1088/1748-9326/11/6/064020
+- CAP / Natura 2000 / EU + regional policy / inštitucionálne príčiny; overiť primárne právne texty, CAP strategic plans, policy evaluations, Eurostat
